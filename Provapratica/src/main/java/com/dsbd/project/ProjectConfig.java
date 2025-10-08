@@ -44,6 +44,7 @@ public class ProjectConfig extends WebSecurityConfigurerAdapter {
                 .antMatchers(HttpMethod.POST, "/register").permitAll()
                 .antMatchers(HttpMethod.POST, "/login").permitAll()
                 .antMatchers(HttpMethod.POST, "/trips").hasAuthority("ADMIN")
+                .antMatchers(HttpMethod.DELETE, "/trips/{id}").hasRole("ADMIN")
                 .anyRequest().authenticated()
                 .and()
                 .csrf().disable(); // Nel caso di REST API stateless, la protezione Cross-Site-Request-Forgery non serve

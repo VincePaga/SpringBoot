@@ -1,7 +1,7 @@
 package com.dsbd.project.controller;
 
 import com.dsbd.project.entity.Trip;
-import com.dsbd.project.service.ProjectUserService;
+import com.dsbd.project.service.ProjectUserTripService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
@@ -13,16 +13,22 @@ import org.springframework.web.bind.annotation.*;
 public class TripController {
 
     @Autowired
-    private ProjectUserService userService;
+    private ProjectUserTripService userService;
 
     @GetMapping
     public Iterable<Trip> list() {
         return userService.listTrips();
     }
 
-    @PostMapping
+    @PostMapping("/new")
     public Trip create(@RequestBody Trip trip) {
         return userService.createTrip(trip);
+    }
+
+    @DeleteMapping("/delete/{id}")
+    public ResponseEntity<Void> deleteTrip(@PathVariable Integer id) {
+        userService.deleteTrip(id);
+        return ResponseEntity.noContent().build();
     }
 
     @PostMapping("/{tripId}/buy")

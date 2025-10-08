@@ -8,6 +8,7 @@ import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatus;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -15,14 +16,15 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.Collections;
 import java.util.Optional;
-import org.springframework.beans.factory.annotation.Qualifier;
+
 import org.springframework.util.Assert;
 import com.dsbd.project.entity.Trip;
 import com.dsbd.project.entity.TripRepository;
+import org.springframework.web.server.ResponseStatusException;
 
 @Service
 @Transactional
-public class ProjectUserService {
+public class ProjectUserTripService {
 
     @Autowired
     UserRepository repository;
@@ -130,6 +132,10 @@ public class ProjectUserService {
         return "User with id: "+userId+" has been deleted!";
     }
 
-
+    public void deleteTrip(Integer id) {
+        Trip trip = tripRepository.findById(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Trip not found"));
+        tripRepository.delete(trip);
+    }
 
 }

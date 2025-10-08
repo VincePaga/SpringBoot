@@ -2,21 +2,18 @@ package com.dsbd.project.controller;
 
 import com.dsbd.project.entity.User;
 import com.dsbd.project.security.AuthResponse;
-import com.dsbd.project.service.ProjectUserService;
+import com.dsbd.project.service.ProjectUserTripService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
-
-import java.util.Optional;
 
 @Controller
 @RequestMapping(path = "/user")
 public class UserController {
 
     @Autowired
-    ProjectUserService userService;
+    ProjectUserTripService userService;
 
     //POST http://localhost:8080/user/register
     @PostMapping(path = "/register")
