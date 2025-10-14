@@ -8,6 +8,8 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.*;
 
+import javax.persistence.Id;
+
 @Controller
 @RequestMapping(path = "/user")
 public class UserController {
@@ -30,6 +32,7 @@ public class UserController {
     public @ResponseBody AuthResponse reAuth (@RequestHeader String refreshToken) throws Exception {
         return userService.reAuth(refreshToken);
     }
+
     // GET /user/me - Restituisce i dati dell'utente autenticato
     @GetMapping(path = "/me")
     public @ResponseBody User getAuthenticatedUser(@AuthenticationPrincipal org.springframework.security.core.userdetails.User principal) {

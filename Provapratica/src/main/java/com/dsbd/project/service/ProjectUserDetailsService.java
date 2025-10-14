@@ -1,4 +1,4 @@
-package com.dsbd.project;
+package com.dsbd.project.service;
 
 import com.dsbd.project.entity.User;
 import com.dsbd.project.entity.UserRepository;
